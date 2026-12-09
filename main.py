@@ -52,6 +52,8 @@ def main():
         seen = [0] * n
         is_target = bytearray(n)
         mark = 0
+        pop = heappop
+        push = heappush
         for s, items in groups.items():
             mark += 1
             remaining = 0
@@ -100,7 +102,7 @@ def main():
                 else:
                     heap = [s]
                     while heap:
-                        code = heappop(heap)
+                        code = pop(heap)
                         u = code & 32767
                         d = code >> 15
                         if d != dist[u]:
@@ -115,7 +117,7 @@ def main():
                             if seen[v] != mark or nd < dist[v]:
                                 seen[v] = mark
                                 dist[v] = nd
-                                heappush(heap, (nd << 15) | v)
+                                push(heap, (nd << 15) | v)
             for t, i in items:
                 if seen[t] == mark:
                     answers[i] = dist[t]
